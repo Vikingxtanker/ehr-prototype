@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    instantInsights: {
+      // Client-driven app (localStorage demo auth + client-side Supabase):
+      // only validate segments that explicitly opt in via `instant`.
+      validationLevel: "manual-warning",
+    },
+  },
   images: {
     remotePatterns: [
       {
