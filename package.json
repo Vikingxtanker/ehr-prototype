@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run typecheck && next build",
     "start": "next start",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "typecheck": "node node_modules/@typescript/native/lib/tsc.js --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -58,14 +59,15 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.2.6",
-    "next": "^16.2.6",
+    "eslint-config-next": "^16.3.1",
+    "next": "^16.3.1",
     "playwright": "^1.62.1",
     "postcss": "^8.5.15",
-    "typescript": "^5"
+    "typescript": "npm:typescript@6.0.3"
   }
 }
