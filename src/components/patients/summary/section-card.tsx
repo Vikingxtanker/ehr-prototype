@@ -18,7 +18,7 @@ export function SectionCard({
   return (
     <section
       className={cn(
-        "flex flex-col rounded-[6px] border border-[#e5c5c5] bg-white",
+        "flex flex-col rounded-[6px] border border-[rgba(148,163,184,0.18)] bg-white",
         className,
       )}
     >

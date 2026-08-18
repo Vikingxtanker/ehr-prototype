@@ -9,9 +9,8 @@ import { createClient } from "@/lib/supabase/client";
 export default function AuthCallbackPage() {
   const router = useRouter();
 
-  const supabase = createClient();
-
   useEffect(() => {
+    const supabase = createClient();
 
     const handleAuthCallback = async () => {
       try {

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 import Link from "next/link";
 
-import { BedDouble, HeartPulse, Search, UserPlus, Users } from "lucide-react";
+import { BedDouble, Search, UserPlus, Users } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -72,20 +72,6 @@ export default function PatientsPage() {
     });
   }, [patients, scope, query, statusFilter]);
 
-  const ipdPatients = patients.filter(
-    (patient) => patient.admission !== null,
-  );
-
-  const criticalPatients = ipdPatients.filter(
-    (patient) => patient.admission?.status === "critical",
-  );
-
-  const admittedToday = ipdPatients.filter((patient) => {
-    const today = new Date().toISOString().slice(0, 10);
-
-    return patient.admission?.admittedAt === today;
-  });
-
   const hasResults = filteredPatients.length > 0;
 
   const scopeFilter = (
@@ -125,75 +111,16 @@ export default function PatientsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-[#2b0b08]">
-            {scope === "ipd" ? "My IPD Patients" : "All Patients"}
-          </h1>
+      <div>
+        <h1 className="text-3xl font-bold text-[#2b0b08]">
+          {scope === "ipd" ? "My IPD Patients" : "All Patients"}
+        </h1>
 
-          <p className="mt-1 text-sm text-[#87565b]">
-            {scope === "ipd"
-              ? "Patients currently admitted under in-patient care"
-              : "All registered patients in the system"}
-          </p>
-        </div>
-
-        <Button variant="anexra" size="xl" asChild>
-          <Link href="/patients/new">
-            <UserPlus />
-
-            Register New Patient
-          </Link>
-        </Button>
-      </div>
-
-      {/* Summary stats (computed from live data) */}
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {[
-          {
-            label: "Admitted (IPD)",
-            value: ipdPatients.length,
-            icon: BedDouble,
-            color: "text-[#4c1711]",
-          },
-          {
-            label: "Critical",
-            value: criticalPatients.length,
-            icon: HeartPulse,
-            color: "text-red-600",
-          },
-          {
-            label: "Admitted Today",
-            value: admittedToday.length,
-            icon: UserPlus,
-            color: "text-blue-600",
-          },
-          {
-            label: "Total Registered",
-            value: patients.length,
-            icon: Users,
-            color: "text-green-600",
-          },
-        ].map((stat) => {
-          const Icon = stat.icon;
-
-          return (
-            <div
-              key={stat.label}
-              className="rounded-3xl border border-[#ece1e2] bg-white p-5 shadow-sm"
-            >
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-[#87565b]">{stat.label}</p>
-
-                <Icon className={cn("h-5 w-5", stat.color)} />
-              </div>
-
-              <p className="mt-2 text-3xl font-bold text-[#2b0b08]">
-                {stat.value}
-              </p>
-            </div>
-          );
-        })}
+        <p className="mt-1 text-sm text-[#87565b]">
+          {scope === "ipd"
+            ? "Patients currently admitted under in-patient care"
+            : "All registered patients in the system"}
+        </p>
       </div>
 
       {/* Toolbar */}
@@ -202,13 +129,13 @@ export default function PatientsPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9d8f91]" />
+            <Search className="absolute z-10 left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b8b8b]" />
 
             <Input
               placeholder="Search name, UHID, diagnosis..."
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="h-10 w-72 rounded-xl border-[#ece1e2] bg-white pl-10"
+              className="h-10 w-72 rounded-xl border-[rgba(148,163,184,0.14)] bg-white/60 pl-10 backdrop-blur-sm focus-visible:border-[rgba(148,163,184,0.28)] focus-visible:ring-1 focus-visible:ring-[rgba(135,86,91,0.18)]"
             />
           </div>
 

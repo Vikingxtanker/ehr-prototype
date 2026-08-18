@@ -122,7 +122,7 @@ export default function AppSidebar({
       collapsible="icon"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="z-40 border-r border-[rgba(76,23,17,0.08)] bg-white/80 backdrop-blur-xl"
+      className="z-40 border-r border-[rgba(148,163,184,0.14)] bg-[rgba(244,246,250,0.92)] backdrop-blur-[16px]"
     >
       {/* Collapse toggle (between sidebar and topbar) */}
 
@@ -137,7 +137,7 @@ export default function AppSidebar({
             variant="outline"
             size="icon"
             aria-label="Toggle Sidebar"
-            className="h-8 w-8 cursor-pointer rounded-md border-[rgba(76,23,17,0.08)] bg-white/80 shadow-sm backdrop-blur-sm hover:bg-[#f7f5f4]"
+            className="h-8 w-8 cursor-pointer rounded-md border-[rgba(148,163,184,0.14)] bg-[rgba(248,250,253,0.88)] shadow-sm backdrop-blur-sm hover:bg-white/60"
           >
             <ChevronLeft
               className={cn(
@@ -151,7 +151,7 @@ export default function AppSidebar({
 
       {/* Logo */}
 
-      <SidebarHeader className="border-b border-[rgba(76,23,17,0.08)] px-4 py-5 group-data-[collapsible=icon]:hidden">
+      <SidebarHeader className="border-b border-[rgba(148,163,184,0.14)] px-4 py-5 group-data-[collapsible=icon]:hidden">
         <Image
           src="/anexra-wordmark.svg"
           alt="Anexra"
@@ -191,13 +191,13 @@ export default function AppSidebar({
                           <SidebarMenuButton
                             disabled
                             tooltip={item.title}
-                            className="h-11 rounded-xl text-sm text-[#b8abac]"
+                            className="h-11 rounded-xl text-sm text-[#b0adb0]"
                           >
                             <Icon />
 
                             <span>{item.title}</span>
 
-                            <SidebarMenuBadge className="bg-[rgba(76,23,17,0.06)] text-[#9d8f91]">
+                            <SidebarMenuBadge className="bg-[rgba(148,163,184,0.10)] text-[#9d8f91]">
                               Soon
                             </SidebarMenuBadge>
                           </SidebarMenuButton>
@@ -216,7 +216,7 @@ export default function AppSidebar({
                           className={cn(
                             "h-11 rounded-xl text-sm",
                             active &&
-                              "bg-gradient-to-r from-[rgba(76,23,17,0.12)] to-[rgba(199,157,161,0.08)] border border-[rgba(76,23,17,0.08)] text-[#4c1711] font-medium shadow-none data-active:text-[#4c1711] hover:bg-gradient-to-r hover:from-[rgba(76,23,17,0.12)] hover:to-[rgba(199,157,161,0.08)] hover:text-[#4c1711] data-active:hover:text-[#4c1711]",
+                              "bg-[linear-gradient(90deg,rgba(135,86,91,0.10)_0%,rgba(199,157,161,0.06)_100%)] border border-[rgba(135,86,91,0.12)] text-[#4C1711] font-medium shadow-none data-active:text-[#4C1711] hover:bg-[linear-gradient(90deg,rgba(135,86,91,0.10)_0%,rgba(199,157,161,0.06)_100%)] hover:text-[#4C1711] data-active:hover:text-[#4C1711]",
                           )}
                         >
                           <Link href={item.href}>
@@ -237,7 +237,7 @@ export default function AppSidebar({
 
       {/* Footer */}
 
-      <SidebarFooter className="border-t border-[rgba(76,23,17,0.08)] p-3">
+      <SidebarFooter className="border-t border-[rgba(148,163,184,0.14)] p-3">
         <SidebarMenu>
           <SidebarMenuItem>
             <div className="group-data-[collapsible=icon]:hidden flex flex-col gap-0.5 px-2 py-1.5">

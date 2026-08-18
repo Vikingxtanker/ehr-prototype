@@ -33,10 +33,10 @@ export default function AppHeader({
         items-center
         justify-between
         border-b
-        border-[rgba(76,23,17,0.08)]
-        bg-white/62
+        border-[rgba(148,163,184,0.14)]
+        bg-[rgba(248,250,253,0.88)]
         px-4
-        backdrop-blur-2xl
+        backdrop-blur-[16px]
         sm:px-8
       "
     >
@@ -46,7 +46,7 @@ export default function AppHeader({
 
         <div className="flex items-center gap-3">
 
-          <SidebarTrigger className="rounded-xl text-[#7d7372] hover:bg-[rgba(76,23,17,0.04)] hover:text-[#2b2221] lg:hidden" />
+          <SidebarTrigger className="rounded-xl text-[#7d7372] hover:bg-[rgba(148,163,184,0.08)] hover:text-[#2b2221] lg:hidden" />
 
           <Image
             src="/anexra-wordmark.svg"
@@ -69,7 +69,7 @@ export default function AppHeader({
         <div className="relative hidden xl:block">
 
           <Search
-            className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9d8f91]"
+            className="absolute z-10 left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b8b8b]"
           />
 
           <Input
@@ -83,11 +83,13 @@ export default function AppHeader({
               h-11
               w-80
               rounded-2xl
-              border-[rgba(76,23,17,0.08)]
+              border-[rgba(148,163,184,0.14)]
               bg-white/60
               pl-11
               backdrop-blur-sm
-              focus-visible:ring-[#87565b]
+              focus-visible:border-[rgba(148,163,184,0.28)]
+              focus-visible:ring-1
+              focus-visible:ring-[rgba(135,86,91,0.18)]
             "
           />
 
@@ -95,7 +97,7 @@ export default function AppHeader({
 
         {/* Date */}
 
-        <div className="hidden items-center gap-2 rounded-2xl border border-[rgba(76,23,17,0.08)] bg-white/60 px-4 py-2 backdrop-blur-sm lg:flex">
+        <div className="hidden items-center gap-2 rounded-2xl border border-[rgba(148,163,184,0.14)] bg-white/60 px-4 py-2 backdrop-blur-sm lg:flex">
 
           <CalendarDays className="h-4 w-4 text-[#87565b]" />
 
@@ -110,7 +112,7 @@ export default function AppHeader({
         <Button
           variant="ghost"
           size="icon"
-          className="relative rounded-2xl hover:bg-[rgba(76,23,17,0.04)]"
+          className="relative rounded-2xl hover:bg-[rgba(148,163,184,0.08)]"
         >
           <Bell className="h-5 w-5 text-[#7d7372]" />
 
@@ -119,7 +121,7 @@ export default function AppHeader({
 
         {/* User */}
 
-        <div className="flex items-center gap-3 rounded-2xl border border-[rgba(76,23,17,0.08)] bg-white/60 px-4 py-2 backdrop-blur-sm">
+        <div className="flex items-center gap-3 rounded-2xl border border-[rgba(148,163,184,0.14)] bg-white/60 px-4 py-2 backdrop-blur-sm">
 
           <div
             className="
