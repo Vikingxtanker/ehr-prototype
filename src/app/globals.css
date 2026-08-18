@@ -385,6 +385,26 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Login-1 component theme (scoped, no global conflicts)              */
+/* ------------------------------------------------------------------ */
+
+.login-theme {
+  --color-bg: #120909;
+  --color-surface: #1d1010;
+  --color-muted-surface: #2b1718;
+  --color-border: #3d3435;
+  --color-text-secondary: #9d8f91;
+  --color-text-primary: #f4efee;
+  --color-heading: #f4efee;
+  --color-bg-2: #ece1e2;
+  --color-text-primary-rgb: 244, 239, 238;
+  --color-brand-core: #4c1711;
+  --color-brand-hover: #6a2f33;
+  --color-brand-mid: #87565b;
+  --color-brand-soft: #c79da1;
+}
+
 /* Doctor's Progress Notes - rich text editor & viewers               */
 /* ------------------------------------------------------------------ */
 

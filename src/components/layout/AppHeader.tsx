@@ -33,10 +33,10 @@ export default function AppHeader({
         items-center
         justify-between
         border-b
-        border-[#ece1e2]
-        bg-white/90
+        border-[rgba(76,23,17,0.08)]
+        bg-white/62
         px-4
-        backdrop-blur-xl
+        backdrop-blur-2xl
         sm:px-8
       "
     >
@@ -46,7 +46,7 @@ export default function AppHeader({
 
         <div className="flex items-center gap-3">
 
-          <SidebarTrigger className="rounded-xl text-[#5e5254] hover:bg-[#f7f3f3] hover:text-[#2b0b08] lg:hidden" />
+          <SidebarTrigger className="rounded-xl text-[#7d7372] hover:bg-[rgba(76,23,17,0.04)] hover:text-[#2b2221] lg:hidden" />
 
           <Image
             src="/anexra-wordmark.svg"
@@ -83,9 +83,10 @@ export default function AppHeader({
               h-11
               w-80
               rounded-2xl
-              border-[#ece1e2]
-              bg-[#fcfaf9]
+              border-[rgba(76,23,17,0.08)]
+              bg-white/60
               pl-11
+              backdrop-blur-sm
               focus-visible:ring-[#87565b]
             "
           />
@@ -94,11 +95,11 @@ export default function AppHeader({
 
         {/* Date */}
 
-        <div className="hidden items-center gap-2 rounded-2xl border border-[#ece1e2] bg-[#fcfaf9] px-4 py-2 lg:flex">
+        <div className="hidden items-center gap-2 rounded-2xl border border-[rgba(76,23,17,0.08)] bg-white/60 px-4 py-2 backdrop-blur-sm lg:flex">
 
           <CalendarDays className="h-4 w-4 text-[#87565b]" />
 
-          <span className="text-sm font-medium text-[#5e5254]">
+          <span className="text-sm font-medium text-[#7d7372]">
             {format(new Date(), "dd MMM yyyy")}
           </span>
 
@@ -109,16 +110,16 @@ export default function AppHeader({
         <Button
           variant="ghost"
           size="icon"
-          className="relative rounded-2xl hover:bg-[#f7f3f3]"
+          className="relative rounded-2xl hover:bg-[rgba(76,23,17,0.04)]"
         >
-          <Bell className="h-5 w-5 text-[#5e5254]" />
+          <Bell className="h-5 w-5 text-[#7d7372]" />
 
           <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
         </Button>
 
         {/* User */}
 
-        <div className="flex items-center gap-3 rounded-2xl border border-[#ece1e2] bg-[#fcfaf9] px-4 py-2">
+        <div className="flex items-center gap-3 rounded-2xl border border-[rgba(76,23,17,0.08)] bg-white/60 px-4 py-2 backdrop-blur-sm">
 
           <div
             className="
@@ -141,11 +142,11 @@ export default function AppHeader({
 
           <div className="hidden text-left md:block">
 
-            <p className="font-semibold text-[#2b0b08]">
+            <p className="font-semibold text-[#2b2221]">
               {user?.name ?? "User"}
             </p>
 
-            <p className="text-sm text-[#87565b]">
+            <p className="text-sm text-[#7d7372]">
               {user?.role ?? "Role"}
             </p>
 

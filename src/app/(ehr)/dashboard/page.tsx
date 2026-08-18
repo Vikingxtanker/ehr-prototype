@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { AmbientCard, SurfaceCard } from "@/components/ui/ambient-card";
 import {
   Empty,
   EmptyContent,
@@ -52,51 +53,74 @@ export default function DashboardPage() {
     )
     .slice(0, 5);
 
-  const stats = [
+  const stats: Array<{
+    title: string;
+    value: number;
+    icon: typeof BedDouble;
+    glow: "burgundy" | "red" | "blue" | "green";
+    iconColor: string;
+  }> = [
     {
       title: "Admitted (IPD)",
       value: ipdPatients.length,
       icon: BedDouble,
-      color: "text-[#4c1711]",
+      glow: "burgundy",
+      iconColor: "text-[#87565b]",
     },
     {
       title: "Critical",
       value: criticalPatients.length,
       icon: HeartPulse,
-      color: "text-red-600",
+      glow: "red",
+      iconColor: "text-[#d84a4a]",
     },
     {
       title: "Admitted Today",
       value: admittedToday.length,
       icon: UserPlus,
-      color: "text-blue-600",
+      glow: "blue",
+      iconColor: "text-[#4f7fd9]",
     },
     {
       title: "Total Registered",
       value: patients.length,
       icon: Users,
-      color: "text-green-600",
+      glow: "green",
+      iconColor: "text-[#2f9e63]",
     },
   ];
 
-  const quickActions = [
+  const quickActions: Array<{
+    title: string;
+    description: string;
+    icon: typeof UserPlus;
+    href: string;
+    glow: "rose" | "blue-action" | "purple";
+    iconColor: string;
+  }> = [
     {
       title: "Register Patient",
       description: "Add a new patient via the registration flow",
       icon: UserPlus,
       href: "/patients/new",
+      glow: "rose",
+      iconColor: "text-[#87565b]",
     },
     {
       title: "My Patients",
       description: "View the current IPD roster",
       icon: BedDouble,
       href: "/patients",
+      glow: "blue-action",
+      iconColor: "text-[#4f7fd9]",
     },
     {
       title: "Patient Records",
       description: "Open a registered patient's record",
       icon: ClipboardPlus,
       href: "/patients",
+      glow: "purple",
+      iconColor: "text-[#8b5cf6]",
     },
   ];
 
@@ -105,9 +129,9 @@ export default function DashboardPage() {
       {/* Welcome */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#2b0b08]">{greeting}</h1>
+          <h1 className="text-3xl font-bold text-[#2b2221]">{greeting}</h1>
 
-          <p className="mt-1 text-sm text-[#87565b]">
+          <p className="mt-1 text-sm text-[#7d7372]">
             Here&apos;s an overview of today&apos;s in-patient activity.
           </p>
         </div>
@@ -127,20 +151,19 @@ export default function DashboardPage() {
           const Icon = item.icon;
 
           return (
-            <div
-              key={item.title}
-              className="rounded-3xl border border-[#ece1e2] bg-white p-6 shadow-sm"
-            >
+            <AmbientCard key={item.title} glow={item.glow} className="p-6">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-[#87565b]">{item.title}</p>
+                <p className="text-sm font-medium text-[#7d7372]">
+                  {item.title}
+                </p>
 
-                <Icon className={cn("h-6 w-6", item.color)} />
+                <Icon className={cn("h-5 w-5", item.iconColor)} />
               </div>
 
-              <h2 className="mt-3 text-4xl font-bold text-[#2b0b08]">
+              <h2 className="mt-4 text-4xl font-bold tracking-tight text-[#2b2221]">
                 {item.value}
               </h2>
-            </div>
+            </AmbientCard>
           );
         })}
       </div>
@@ -148,7 +171,7 @@ export default function DashboardPage() {
       {/* Quick Actions */}
       <section>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-[#2b0b08]">
+          <h2 className="text-2xl font-semibold text-[#2b2221]">
             Quick Actions
           </h2>
         </div>
@@ -158,24 +181,25 @@ export default function DashboardPage() {
             const Icon = action.icon;
 
             return (
-              <Link
-                key={action.title}
-                href={action.href}
-                className="group flex items-center gap-4 rounded-3xl border border-[#ece1e2] bg-white p-6 transition-all hover:-translate-y-1 hover:border-[#87565b] hover:shadow-lg"
-              >
-                <Icon className="h-8 w-8 shrink-0 text-[#4c1711]" />
+              <Link key={action.title} href={action.href}>
+                <AmbientCard
+                  glow={action.glow}
+                  className="group p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/65 hover:bg-white/52 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_0_0_1px_rgba(76,23,17,0.02),0_18px_40px_rgba(76,23,17,0.06)]"
+                >
+                  <Icon className={cn("h-8 w-8 shrink-0", action.iconColor)} />
 
-                <div className="min-w-0">
-                  <h3 className="font-semibold text-[#2b0b08]">
-                    {action.title}
-                  </h3>
+                  <div className="mt-3 min-w-0">
+                    <h3 className="font-semibold text-[#2b2221]">
+                      {action.title}
+                    </h3>
 
-                  <p className="text-sm text-[#87565b]">
-                    {action.description}
-                  </p>
-                </div>
+                    <p className="mt-0.5 text-sm text-[#7d7372]">
+                      {action.description}
+                    </p>
+                  </div>
 
-                <ArrowRight className="ml-auto h-5 w-5 text-[#c79da1] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="mt-3 h-4 w-4 text-[#c79da1] transition-transform group-hover:translate-x-1" />
+                </AmbientCard>
               </Link>
             );
           })}
@@ -186,11 +210,11 @@ export default function DashboardPage() {
       <section>
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-semibold text-[#2b0b08]">
+            <h2 className="text-2xl font-semibold text-[#2b2221]">
               Recent Patients
             </h2>
 
-            <p className="text-sm text-[#87565b]">
+            <p className="text-sm text-[#7d7372]">
               Recently registered and admitted patients
             </p>
           </div>
@@ -204,7 +228,7 @@ export default function DashboardPage() {
           </Button>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-[#ece1e2] bg-white shadow-sm">
+        <SurfaceCard className="overflow-hidden">
           {recentPatients.length > 0 ? (
             <PatientTable patients={recentPatients} />
           ) : (
@@ -233,7 +257,7 @@ export default function DashboardPage() {
               </Button>
             </Empty>
           )}
-        </div>
+        </SurfaceCard>
       </section>
     </div>
   );
