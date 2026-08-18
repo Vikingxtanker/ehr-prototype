@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 import {
+  getClinicalLoaded,
   getClinicalRecordsSnapshot,
   hydrateClinicalRecords,
   subscribeClinicalRecords,
@@ -18,5 +19,13 @@ export function useClinicalRecords(patientId: string): ClinicalRecords {
     subscribeClinicalRecords,
     () => getClinicalRecordsSnapshot(patientId),
     () => getClinicalRecordsSnapshot(patientId),
+  );
+}
+
+export function useClinicalLoaded(patientId: string): boolean {
+  return useSyncExternalStore(
+    subscribeClinicalRecords,
+    () => getClinicalLoaded(patientId),
+    () => getClinicalLoaded(patientId),
   );
 }

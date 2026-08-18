@@ -22,6 +22,7 @@ import { VitalsCharting } from "@/components/patients/vitals";
 import { MarChart } from "@/components/patients/mar";
 import { IoChart } from "@/components/patients/io-chart";
 import { DoctorsNotes } from "@/components/patients/doctors-notes";
+import { DischargeSummary } from "@/components/patients/discharge-summary";
 
 export default function PatientDetailPage({
   params,
@@ -97,6 +98,8 @@ export default function PatientDetailPage({
         <IoChart patient={patient} />
       ) : activeTab === "doctors-notes" ? (
         <DoctorsNotes patient={patient} />
+      ) : activeTab === "discharge-summary" ? (
+        <DischargeSummary patient={patient} />
       ) : (
         <PatientModulePlaceholder tab={activeTabConfig} />
       )}

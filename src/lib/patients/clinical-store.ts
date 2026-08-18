@@ -4,6 +4,11 @@ import { toast } from "sonner";
 
 import { createClient } from "@/lib/supabase/client";
 
+import {
+  DISCHARGE_TEMPLATE_ID,
+  type DischargeSummary,
+} from "@/lib/patients/discharge-summary";
+
 export type OrderStatus = "Ordered" | "Completed" | "Pending" | "Cancelled";
 export type Priority = "STAT" | "Routine" | "Urgent" | "PRN";
 export type MedStatus =
@@ -197,6 +202,7 @@ export interface ClinicalRecords {
   administrations: MedicationAdministration[];
   ioEntries: IoEntry[];
   progressNotes: ProgressNote[];
+  dischargeSummaries: DischargeSummary[];
 }
 
 export const EMPTY_RECORDS: ClinicalRecords = {
@@ -208,6 +214,7 @@ export const EMPTY_RECORDS: ClinicalRecords = {
   administrations: [],
   ioEntries: [],
   progressNotes: [],
+  dischargeSummaries: [],
 };
 
 const listeners = new Set<() => void>();
@@ -278,6 +285,28 @@ function backfillProgressNotes(items: unknown[] | undefined): ProgressNote[] {
   });
 }
 
+function backfillDischargeSummaries(
+  items: unknown[] | undefined,
+): DischargeSummary[] {
+  return (items ?? []).map((item) => {
+    const record = (item ?? {}) as Partial<DischargeSummary> & {
+      addedAt?: string;
+    };
+
+    return {
+      ...record,
+      id: record.id ?? crypto.randomUUID(),
+      templateId: record.templateId ?? DISCHARGE_TEMPLATE_ID,
+      data: (record.data ?? {}) as DischargeSummary["data"],
+      createdAt:
+        record.createdAt ??
+        record.addedAt ??
+        new Date(0).toISOString(),
+      createdBy: record.createdBy ?? "Unknown",
+    } as DischargeSummary;
+  });
+}
+
 function normalize(records: unknown): ClinicalRecords {
   const parsed = (records ?? {}) as Partial<ClinicalRecords>;
 
@@ -292,6 +321,9 @@ function normalize(records: unknown): ClinicalRecords {
     ),
     ioEntries: backfillCreatedAt<IoEntry>(parsed.ioEntries),
     progressNotes: backfillProgressNotes(parsed.progressNotes),
+    dischargeSummaries: backfillDischargeSummaries(
+      parsed.dischargeSummaries,
+    ),
   };
 }
 
@@ -299,6 +331,10 @@ export function getClinicalRecordsSnapshot(
   patientId: string,
 ): ClinicalRecords {
   return cache.get(patientId) ?? EMPTY_RECORDS;
+}
+
+export function getClinicalLoaded(patientId: string): boolean {
+  return hydrated.has(patientId);
 }
 
 export function hydrateClinicalRecords(patientId: string): void {
@@ -1082,5 +1118,56 @@ export function signProgressNote(
         versions: [...note.versions, signVersion],
       };
     }),
+  }));
+}
+
+export function saveDischargeSummary(
+  patientId: string,
+  data: DischargeSummary["data"],
+  actor: string,
+): void {
+  const timestamp = now();
+
+  update(patientId, (records) => {
+    const existing = records.dischargeSummaries.find(
+      (summary) => summary.templateId === data.templateId,
+    );
+
+    const entry: DischargeSummary = existing
+      ? {
+          ...existing,
+          data: { ...data, updatedAt: timestamp },
+          updatedBy: actor,
+          updatedAt: timestamp,
+        }
+      : {
+          id: crypto.randomUUID(),
+          templateId: data.templateId,
+          data: { ...data, updatedAt: timestamp },
+          createdAt: timestamp,
+          createdBy: actor,
+        };
+
+    return {
+      ...records,
+      dischargeSummaries: [
+        entry,
+        ...records.dischargeSummaries.filter(
+          (summary) => summary.templateId !== data.templateId,
+        ),
+      ],
+    };
+  });
+}
+
+export function deleteDischargeSummary(
+  patientId: string,
+  templateId: string,
+): void {
+  update(patientId, (records) => ({
+    ...records,
+    dischargeSummaries: records.dischargeSummaries.filter(
+      (summary) => summary.templateId !== templateId,
+    ),
   }));
 }
