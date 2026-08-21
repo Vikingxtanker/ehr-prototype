@@ -196,7 +196,7 @@ const LoginOne = () => {
 
         <div className="right hidden h-full w-1/2 overflow-hidden lg:block">
           <Image
-            src="https://images.pexels.com/photos/7102037/pexels-photo-7102037.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+            src="/images/login-page.webp"
             width={1000}
             height={1000}
             priority
