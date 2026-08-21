@@ -146,7 +146,7 @@ export function GlassRefractionBackground({
               style={{
                 width: `calc(${PLANE_SIZE}vmax / ${BAR_COUNT} + 1px)`,
                 backgroundImage:
-                  'linear-gradient(90deg, rgba(76, 23, 17, 0) 0%, rgba(76, 23, 17, 0.85) 20%, rgba(135, 86, 91, 0.9) 55%, rgba(199, 157, 161, 0.95) 100%)',
+                  'linear-gradient(90deg, rgba(106, 47, 51, 0.45) 0%, rgba(135, 86, 91, 0.6) 35%, rgba(199, 157, 161, 0.78) 70%, rgba(233, 210, 212, 0.95) 100%)',
                 backgroundSize: `${PLANE_SIZE}vmax 100%`,
                 backgroundPosition: `calc(${index} * ${BAR_WIDTH}vmax * -1) 0`,
                 backgroundRepeat: 'no-repeat',
