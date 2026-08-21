@@ -8,6 +8,7 @@ import {
   DEMO_CREDENTIALS,
   login,
 } from '@/lib/auth/demo-auth'
+import GlassRefractionBackground from '@/components/ui/glass-refraction-background'
 
 interface InputProps {
   label?: string
@@ -106,8 +107,9 @@ const LoginOne = () => {
   }
 
   return (
-    <div className="login-theme flex h-screen w-full items-center justify-center bg-[var(--color-bg)] p-4">
-      <div className="card flex h-[600px] w-[80%] justify-between lg:w-[70%] md:w-[55%]">
+    <div className="login-theme relative flex h-screen w-full items-center justify-center overflow-hidden bg-black p-4">
+      <GlassRefractionBackground />
+      <div className="card relative z-10 flex h-[600px] w-[80%] justify-between overflow-hidden bg-[var(--color-bg)] shadow-2xl lg:w-[70%] md:w-[55%]">
         <div
           className="left relative h-full w-full overflow-hidden px-4 lg:w-1/2 lg:px-16"
           onMouseMove={handleMouseMove}
