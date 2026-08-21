@@ -107,7 +107,10 @@ const LoginOne = () => {
   }
 
   return (
-    <div className="login-theme relative flex h-screen w-full items-center justify-center overflow-hidden bg-black p-4">
+    <div
+      className="login-theme relative flex h-screen w-full items-center justify-center overflow-hidden bg-black p-4"
+      suppressHydrationWarning
+    >
       <GlassRefractionBackground />
       <div className="card relative z-10 flex h-[600px] w-[80%] justify-between overflow-hidden bg-[var(--color-bg)] shadow-2xl lg:w-[70%] md:w-[55%]">
         <div

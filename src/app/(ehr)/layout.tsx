@@ -38,7 +38,22 @@ export default function EHRLayout({
   return (
     <TooltipProvider>
       <SidebarProvider>
-        <div className="flex h-screen w-full bg-[#EEF0F5]">
+        <div
+          className="flex h-screen w-full"
+          style={{
+            backgroundImage: `
+    linear-gradient(
+      315deg,
+      #dce9fa 0%,
+      #e6eef9 22%,
+      #eef1f6 46%,
+      #f3f1f3 66%,
+      #eee7e9 84%,
+      #e5d9dc 100%
+    )
+  `,
+          }}
+        >
 
         {/* Sidebar */}
 
@@ -67,23 +82,9 @@ export default function EHRLayout({
             className="
               flex-1
               overflow-y-auto
-              bg-[#EEF0F5]
               p-4
               sm:p-8
             "
-            style={{
-  backgroundImage: `
-    linear-gradient(
-      315deg,
-      #dce9fa 0%,
-      #e6eef9 22%,
-      #eef1f6 46%,
-      #f3f1f3 66%,
-      #eee7e9 84%,
-      #e5d9dc 100%
-    )
-  `,
-}}
           >
             {children}
           </main>
