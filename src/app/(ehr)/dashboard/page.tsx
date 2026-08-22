@@ -136,7 +136,12 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <Button variant="anexra" size="xl" asChild>
+        <Button
+          variant="ghost"
+          size="xl"
+          className="liquid-glass rounded-2xl font-semibold text-[#4C1711] hover:bg-transparent"
+          asChild
+        >
           <Link href="/patients/new">
             <UserPlus />
 
@@ -219,7 +224,11 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <Button variant="outline" asChild>
+          <Button
+            variant="ghost"
+            className="liquid-glass rounded-2xl font-medium text-[#4C1711] hover:bg-transparent"
+            asChild
+          >
             <Link href="/patients">
               View All
 
@@ -248,7 +257,12 @@ export default function DashboardPage() {
                 </EmptyDescription>
               </EmptyContent>
 
-              <Button variant="anexra" size="xl" asChild>
+              <Button
+                variant="ghost"
+                size="xl"
+                className="liquid-glass rounded-2xl font-semibold text-[#4C1711] hover:bg-transparent"
+                asChild
+              >
                 <Link href="/patients/new">
                   <UserPlus />
 

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 import AppSidebar from "@/components/layout/AppSidebar";
 import AppHeader from "@/components/layout/AppHeader";
+import { LiquidGlassFilter } from "@/components/ui/liquid-glass-filter";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getSession, initSession, useDemoSession } from "@/lib/auth/demo-auth";
@@ -38,21 +39,10 @@ export default function EHRLayout({
   return (
     <TooltipProvider>
       <SidebarProvider>
+        <LiquidGlassFilter />
         <div
-          className="flex h-screen w-full"
-          style={{
-            backgroundImage: `
-    linear-gradient(
-      315deg,
-      #dce9fa 0%,
-      #e6eef9 22%,
-      #eef1f6 46%,
-      #f3f1f3 66%,
-      #eee7e9 84%,
-      #e5d9dc 100%
-    )
-  `,
-          }}
+          className="flex h-screen w-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/dashboard-bg.webp')" }}
         >
 
         {/* Sidebar */}

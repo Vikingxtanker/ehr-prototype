@@ -120,10 +120,9 @@ export default function AppSidebar({
   return (
     <Sidebar
       collapsible="icon"
-      variant="floating"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="z-40 [&_[data-slot=sidebar-inner]]:rounded-2xl [&_[data-slot=sidebar-inner]]:border [&_[data-slot=sidebar-inner]]:border-white/10 [&_[data-slot=sidebar-inner]]:bg-black/20 [&_[data-slot=sidebar-inner]]:text-white [&_[data-slot=sidebar-inner]]:shadow-2xl [&_[data-slot=sidebar-inner]]:backdrop-blur-xl"
+      className="z-40 border-r border-white/30 bg-white/20 text-[#4C1711] shadow-2xl backdrop-blur-xl [&_[data-slot=sidebar-inner]]:bg-transparent"
     >
       {/* Collapse toggle (between sidebar and topbar) */}
 
@@ -138,7 +137,7 @@ export default function AppSidebar({
             variant="outline"
             size="icon"
             aria-label="Toggle Sidebar"
-            className="h-8 w-8 cursor-pointer rounded-md border-white/10 bg-black/30 text-white shadow-md backdrop-blur-xl hover:bg-black/50 hover:text-white"
+            className="h-8 w-8 cursor-pointer rounded-md border-white/30 bg-white/20 text-[#4C1711] shadow-md backdrop-blur-xl hover:bg-white/30 hover:text-[#2b2221]"
           >
             <ChevronLeft
               className={cn(
@@ -152,7 +151,7 @@ export default function AppSidebar({
 
       {/* Logo */}
 
-      <SidebarHeader className="border-b border-white/10 px-4 py-5 group-data-[collapsible=icon]:hidden">
+      <SidebarHeader className="border-b border-white/30 px-4 py-5 group-data-[collapsible=icon]:hidden">
         <Image
           src="/anexra-wordmark.svg"
           alt="Anexra"
@@ -162,7 +161,7 @@ export default function AppSidebar({
           className="h-auto w-auto"
         />
 
-        <p className="text-sm text-white/60">
+        <p className="text-sm text-[#7d7372]">
           Electronic Healthcare Record
         </p>
       </SidebarHeader>
@@ -179,7 +178,7 @@ export default function AppSidebar({
 
           return (
             <SidebarGroup key={group.key}>
-              <SidebarGroupLabel className="text-white/50">{group.label}</SidebarGroupLabel>
+              <SidebarGroupLabel className="text-[#9d8f91]">{group.label}</SidebarGroupLabel>
 
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -192,13 +191,13 @@ export default function AppSidebar({
                           <SidebarMenuButton
                             disabled
                             tooltip={item.title}
-                            className="h-11 rounded-xl text-sm text-white/40"
+                            className="h-11 rounded-xl text-sm text-[#b0adb0]"
                           >
                             <Icon />
 
                             <span>{item.title}</span>
 
-                            <SidebarMenuBadge className="bg-white/10 text-white/50">
+                            <SidebarMenuBadge className="bg-black/5 text-[#9d8f91]">
                               Soon
                             </SidebarMenuBadge>
                           </SidebarMenuButton>
@@ -215,9 +214,9 @@ export default function AppSidebar({
                           isActive={active}
                           tooltip={item.title}
                           className={cn(
-                            "h-11 rounded-xl text-sm text-white/70 hover:bg-white/10 hover:text-white",
+                            "h-11 rounded-xl text-sm text-[#5f5556] hover:bg-white/30 hover:text-[#2b2221]",
                             active &&
-                              "border border-white/10 bg-[linear-gradient(90deg,rgba(199,157,161,0.28)_0%,rgba(135,86,91,0.18)_100%)] font-medium text-white shadow-none hover:bg-[linear-gradient(90deg,rgba(199,157,161,0.32)_0%,rgba(135,86,91,0.22)_100%)] hover:text-white data-active:hover:text-white",
+                              "border border-[rgba(135,86,91,0.12)] bg-[linear-gradient(90deg,rgba(135,86,91,0.10)_0%,rgba(199,157,161,0.06)_100%)] font-medium text-[#4C1711] shadow-none hover:bg-[linear-gradient(90deg,rgba(135,86,91,0.12)_0%,rgba(199,157,161,0.08)_100%)] hover:text-[#4C1711]",
                           )}
                         >
                           <Link href={item.href}>
@@ -238,15 +237,15 @@ export default function AppSidebar({
 
       {/* Footer */}
 
-      <SidebarFooter className="border-t border-white/10 p-3">
+      <SidebarFooter className="border-t border-white/30 p-3">
         <SidebarMenu>
           <SidebarMenuItem>
             <div className="group-data-[collapsible=icon]:hidden flex flex-col gap-0.5 px-2 py-1.5">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-[#2b2221]">
                 {user.name}
               </p>
 
-              <p className="text-xs text-white/60">
+              <p className="text-xs text-[#7d7372]">
                 {user.email}
               </p>
             </div>
@@ -255,9 +254,9 @@ export default function AppSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleLogout}
-              className="h-11 rounded-xl text-sm text-white/70 hover:bg-white/10 hover:text-white"
+              className="h-11 rounded-xl text-sm text-[#7d7372] hover:bg-[linear-gradient(64deg,rgba(217,68,68,0.4)_1%,rgba(255,179,179,0.3)_73%)] hover:text-[#2b2221]"
             >
-              <LogOut />
+              <LogOut className="text-red-500" />
 
               <span>Logout</span>
             </SidebarMenuButton>
